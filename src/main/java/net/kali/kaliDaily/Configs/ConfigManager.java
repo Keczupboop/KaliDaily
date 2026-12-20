@@ -102,7 +102,17 @@ public class ConfigManager {
             cmdSection.getKeys(false).forEach(perm -> {
                 List<String> toPut = new ArrayList<>();
                 toPut.addAll(cmdSection.getStringList(perm));
-                cmds.put(perm.replace("_", "."), toPut);
+
+                //Parsing multiple permissions separated by ,
+                if (perm.contains(",")) {
+                    String[] perms = perm.split(",");
+
+                    for (String permission : perms) {
+                        permission = permission.replace("_", ".").trim();
+
+                        cmds.put(permission, toPut);
+                    }
+                }
             });
 
             Map<String, List<String>> lores = new HashMap<>();
@@ -114,15 +124,16 @@ public class ConfigManager {
 
                     toPut.add(l);
                 });
-                lores.put(perm.replace("_", "."), toPut);
-            });
 
-            plugin.getLogger().info("=== Zawartość mapy lores (wpisów: " + lores.size() + ") ===");
-            lores.forEach((perm, lines) -> {
-                String keyLabel = (perm == null) ? "BRAK (null)" : "'" + perm + "'";
-                plugin.getLogger().info("Klucz: " + keyLabel + " (" + lines.size() + " linii):");
-                for (int i = 0; i < lines.size(); i++) {
-                    plugin.getLogger().info("  [" + i + "] -> '" + lines.get(i) + "'");
+                //Parsing multiple permissions separated by ,
+                if (perm.contains(",")) {
+                    String[] perms = perm.split(",");
+
+                    for (String permission : perms) {
+                        permission = permission.replace("_", ".").trim();
+
+                        lores.put(permission, toPut);
+                    }
                 }
             });
 

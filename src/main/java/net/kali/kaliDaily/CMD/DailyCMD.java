@@ -61,6 +61,11 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
         }
 
         String arg1 = args[0];
+        if (arg1.equalsIgnoreCase("help")) {
+            help(sender);
+            return true;
+        }
+
         if (arg1.equalsIgnoreCase("admin")) {
             return adm(sender, args);
         }
@@ -71,6 +76,26 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
 
         wrongUsage(sender);
         return true;
+    }
+
+    private void help(CommandSender sender) {
+        sender.sendMessage(MiniMessage.miniMessage().deserialize(
+                "<blue><b>Komendy:</b></blue>"));
+
+        sender.sendMessage(MiniMessage.miniMessage().deserialize(
+                "\u2003/daily <gray>- Otwiera GUI codziennych nagród"));
+
+        if (sender.hasPermission("kalidaily.adm")) {
+            sender.sendMessage(MiniMessage.miniMessage().deserialize(
+                    "<red><b>Admin:</b></red>"));
+
+            sender.sendMessage(MiniMessage.miniMessage().deserialize(
+                    "\u2003/daily admin reload <gray>- Przeładowuje plugin"));
+            sender.sendMessage(MiniMessage.miniMessage().deserialize(
+                    "\u2003/daily admin reset {gracz} <gray>- Resetuje streak oraz dzień graczowi {gracz}"));
+            sender.sendMessage(MiniMessage.miniMessage().deserialize(
+                    "\u2003/daily admin skip {gracz} <gray>- Pomija jeden dzień graczowi {gracz}"));
+        }
     }
 
     private boolean adm(CommandSender sender, String[] args) {
@@ -191,7 +216,7 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
     }
 
     private void wrongUsage(CommandSender sender) {
-        sender.sendMessage(MiniMessage.miniMessage().deserialize("<red>Źle użyta komenda. Zobacz listę komend: /medale help"));
+        sender.sendMessage(MiniMessage.miniMessage().deserialize("<red>Źle użyta komenda. Zobacz listę komend: /daily help"));
     }
 
 
@@ -202,6 +227,9 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
         if (args.length == 1) {
             if (sender.hasPermission("kalidaily.adm")) {
                 completions.add("admin");
+            }
+            if (sender.hasPermission("kalidaily.use")) {
+                completions.add("help");
             }
         }
         else if (args.length == 2) {
