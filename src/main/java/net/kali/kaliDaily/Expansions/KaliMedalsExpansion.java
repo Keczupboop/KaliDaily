@@ -37,6 +37,7 @@ public class KaliMedalsExpansion {
     public static void reassignMedal() {
         Medal medal = kaliMedalsAPI.getMedal(ConfigManager.getConfig().getString("KaliMedals.medal_ID"));
 
+        //Removing medal if someone alr has it
         List<UUID> playersWithMedal = kaliMedalsAPI.getPlayersWithMedal(medal.id);
         UUID playerWithMedal = playersWithMedal.isEmpty() ? null : playersWithMedal.getFirst();
         if (playerWithMedal != null) {
