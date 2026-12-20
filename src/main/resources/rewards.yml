@@ -1,0 +1,631 @@
+#Globalne ustawienia
+global:
+  lore-indent: "<gray> • "
+
+  rewards-display:
+    unavailable:
+      display-name: '<#fa453e>Day [day]'
+      lore:
+        - "<gray>You can't claim this reward right now,"
+        - '<gray>please come back later:'
+        - ''
+        - '<#fa453e>★ Rewards:'
+        - '[rewards]'
+        - ''
+        - "<#fa453e>➜ You can't collect yet."
+    collectable:
+      display-name: '<gold>Day [day] (ready to collect)'
+      lore:
+        - ''
+        - '<gold>★ Rewards:'
+        - '[rewards]'
+        - ''
+        - '<gold>➜ Click to collect!'
+    collected:
+      display-name: '<#74d437>Day [day] (collected)'
+      lore:
+        - '<gray>You have already collected'
+        - '<gray>this reward.'
+        - ''
+        - '<#74d437>★ Rewards:'
+        - '[rewards]'
+        - ''
+        - '<#74d437>➜ Reward received!'
+    next:
+      display-name: '<#fa453e>Day [day]'
+      lore:
+        - "<gray>You can't claim this reward right now,"
+        - '<gray>please come back later:'
+        - '[timeUntilNextReward]'
+        - ''
+        - '<#fa453e>★ Rewards:'
+        - '[rewards]'
+        - ''
+        - "<#fa453e>➜ You can't collect yet."
+
+#Sortowanie wedlug dni
+rewards:
+  1:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    lore:
+      kalidaily.vip:
+        - '67'
+    claim-commands:
+      - 'give [player] diamond 1'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 1'
+  2:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 2"
+    claim-commands:
+      - 'give [player] diamond 2'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 2'
+  3:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 3"
+    claim-commands:
+      - 'give [player] diamond 3'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 3'
+  4:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 4"
+    claim-commands:
+      - 'give [player] diamond 4'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 4'
+  5:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 5"
+    claim-commands:
+      - 'give [player] diamond 5'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 5'
+  6:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 6"
+    claim-commands:
+      - 'give [player] diamond 6'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 6'
+  7:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 7"
+    claim-commands:
+      - 'give [player] diamond 7'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 7'
+  8:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 8"
+    claim-commands:
+      - 'give [player] diamond 8'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 8'
+  9:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 9"
+    claim-commands:
+      - 'give [player] diamond 9'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 9'
+  10:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 10"
+    claim-commands:
+      - 'give [player] diamond 10'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 10'
+  11:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 11"
+    claim-commands:
+      - 'give [player] diamond 11'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 11'
+  12:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 12"
+    claim-commands:
+      - 'give [player] diamond 12'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 12'
+  13:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 13"
+    claim-commands:
+      - 'give [player] diamond 13'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 13'
+  14:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 14"
+    claim-commands:
+      - 'give [player] diamond 14'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 14'
+  15:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 15"
+    claim-commands:
+      - 'give [player] diamond 15'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 15'
+  16:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 16"
+    claim-commands:
+      - 'give [player] diamond 16'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 16'
+  17:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 17"
+    claim-commands:
+      - 'give [player] diamond 17'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 17'
+  18:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 18"
+    claim-commands:
+      - 'give [player] diamond 18'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 18'
+  19:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 19"
+    claim-commands:
+      - 'give [player] diamond 19'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 19'
+  20:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 20"
+    claim-commands:
+      - 'give [player] diamond 20'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 20'
+  21:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 21"
+    claim-commands:
+      - 'give [player] diamond 21'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 21'
+  22:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 22"
+    claim-commands:
+      - 'give [player] diamond 22'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 22'
+  23:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 23"
+    claim-commands:
+      - 'give [player] diamond 23'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 23'
+  24:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 24"
+    claim-commands:
+      - 'give [player] diamond 24'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 24'
+  25:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 25"
+    claim-commands:
+      - 'give [player] diamond 25'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 25'
+  26:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 26"
+    claim-commands:
+      - 'give [player] diamond 26'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 26'
+  27:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 27"
+    claim-commands:
+      - 'give [player] diamond 27'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 27'
+  28:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 28"
+    claim-commands:
+      - 'give [player] diamond 28'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 28'
+  29:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 29"
+    claim-commands:
+      - 'give [player] diamond 29'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 29'
+  30:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 30"
+    claim-commands:
+      - 'give [player] diamond 30'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 30'
+  31:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 31"
+    claim-commands:
+      - 'give [player] diamond 31'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 31'
+  32:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 32"
+    claim-commands:
+      - 'give [player] diamond 32'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 32'
+  33:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 33"
+    claim-commands:
+      - 'give [player] diamond 33'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 33'
+  34:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 34"
+    claim-commands:
+      - 'give [player] diamond 34'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 34'
+  35:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 35"
+    claim-commands:
+      - 'give [player] diamond 35'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 35'
+  36:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 36"
+    claim-commands:
+      - 'give [player] diamond 36'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 36'
+  37:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 37"
+    claim-commands:
+      - 'give [player] diamond 37'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 37'
+  38:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 38"
+    claim-commands:
+      - 'give [player] diamond 38'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 38'
+  39:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 39"
+    claim-commands:
+      - 'give [player] diamond 39'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 39'
+  40:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 40"
+    claim-commands:
+      - 'give [player] diamond 40'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 40'
+  41:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 41"
+    claim-commands:
+      - 'give [player] diamond 41'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 41'
+  42:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 42"
+    claim-commands:
+      - 'give [player] diamond 42'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 42'
+  43:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 43"
+    claim-commands:
+      - 'give [player] diamond 43'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 43'
+  44:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 44"
+    claim-commands:
+      - 'give [player] diamond 44'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 44'
+  45:
+    materials:
+      unavailable: FURNACE_MINECART
+      collectable: CHEST_MINECART
+      collected: MINECART
+    metadata:
+      lore:
+        - "67"
+        - "dzien 45"
+    claim-commands:
+      - 'give [player] diamond 45'
+      - 'title [player] title "67"'
+      - '{permission=kalidaily.vip} give [player] netherite_ingot 45'

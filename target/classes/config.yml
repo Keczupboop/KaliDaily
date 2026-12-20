@@ -1,0 +1,38 @@
+KaliMedals:
+  enabled: true
+  medal_ID: streak
+
+GUI:
+  # '#' - filler item
+  # '>' - next page item
+  # '<' - prev page item
+  # 'x' - place where daily item goes
+  # 'P' - player profile
+  # 'S' - info sign
+
+  structure:
+    - ' # # # # S # # # # '
+    - ' # x x x x x x x # '
+    - ' # x x x x x x x # '
+    - ' # x x x x x x x # '
+    - ' # # # # P # < > # '
+
+  title: "<gray>67"
+
+  info-sign:
+    material: BAMBOO_HANGING_SIGN
+    display-name: "<#A0A0A0>ℹ <#FFD27F>Informacje"
+    lore:
+      - '   <#ffffff>Odbieraj codzienne nagrody'
+      - '   <#ffffff>i ciesz się darmowymi przedmiotami!'
+      - '   <#ffffff>Po odebraniu wszystkich 31 dni'
+      - '   <#ffffff>otrzymujesz medal!'
+      - ''
+
+  player-profile:
+    #You can make this 'PLAYER_HEAD' to display player's head
+    material: BAMBOO_HANGING_SIGN
+    display-name: "<blue>[player]"
+    lore:
+      - "<gray>Streak: <gold>[streak]"
+

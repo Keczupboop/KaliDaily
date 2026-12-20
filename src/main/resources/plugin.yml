@@ -1,0 +1,27 @@
+name: KaliDaily
+version: '$version'
+
+main: net.kali.kaliDaily.KaliDaily
+api-version: '26.3'
+load: POSTWORLD
+
+authors: [ Kali_Jesc ]
+
+softdepend:
+  - PlaceholderAPI
+  - KaliMedals
+
+commands:
+  daily:
+    usage: daily
+    aliases:
+      - rewards
+    permission-message: "&cNie posiadasz permisji do tej komendy."
+    permission: kalidaily.use
+
+permissions:
+  kalidaily.adm:
+    default: op
+  kalidaily.use:
+    default: true
+
