@@ -8,6 +8,7 @@ import net.kali.kaliDaily.Managers.PlayersManager;
 import net.kali.kaliDaily.Utils.DateUtils;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -173,8 +174,8 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
         }
 
         if (arg2.equalsIgnoreCase("info")) {
-            Player target = Bukkit.getPlayer(arg3);
-            if (target == null) {
+            OfflinePlayer target = Bukkit.getOfflinePlayer(arg3);
+            if (!target.hasPlayedBefore()) {
                 messageManager.send(sender, "player-not-found", Map.of(
                         "player_name", arg3
                 ));
@@ -184,22 +185,40 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
             UUID uuid = target.getUniqueId();
 
             //Info
-            PlayerData data = PlayersManager.get(uuid);
-            if (data == null) {
-                messageManager.send(sender, "adm-info-no-data", Map.of(
-                        "player_name", target.getName()
-                ));
-                return true;
-            }
+            playersManager.getOrLoad(uuid).thenAccept(data -> {
+               Bukkit.getScheduler().runTask(plugin, () -> {
+                  if (data == null) {
+                      messageManager.send(sender, "adm-info-no-data", Map.of(
+                              "player_name", target.getName()
+                      ));
+                      return;
+                  }
 
-            messageManager.send(sender, "adm-info", Map.of(
-                    "player_name", target.getName(),
-                    "uuid", data.getUuid().toString(),
-                    "last_collection_at", DateUtils.formatLastCollectionAt(data.getLastCollectionAt()),
-                    "streak", String.valueOf(data.getStreak()),
-                    "max_streak", String.valueOf(data.getMaxStreak()),
-                    "current_day", String.valueOf(data.getCurrentDay())
-            ));
+                   messageManager.send(sender, "adm-info", Map.of(
+                           "player_name", target.getName(),
+                           "uuid", data.getUuid().toString(),
+                           "last_collection_at", DateUtils.formatLastCollectionAt(data.getLastCollectionAt()),
+                           "streak", String.valueOf(data.getStreak()),
+                           "max_streak", String.valueOf(data.getMaxStreak()),
+                           "current_day", String.valueOf(data.getCurrentDay())
+                   ));
+               });
+            });
+
+//            PlayerData data = playersManager.getOrLoad(uuid);
+//            if (data == null) {
+//
+//                return true;
+//            }
+//
+//            messageManager.send(sender, "adm-info", Map.of(
+//                    "player_name", target.getName(),
+//                    "uuid", data.getUuid().toString(),
+//                    "last_collection_at", DateUtils.formatLastCollectionAt(data.getLastCollectionAt()),
+//                    "streak", String.valueOf(data.getStreak()),
+//                    "max_streak", String.valueOf(data.getMaxStreak()),
+//                    "current_day", String.valueOf(data.getCurrentDay())
+//            ));
             return true;
         }
 

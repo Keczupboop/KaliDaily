@@ -67,6 +67,7 @@ public class DatabaseManager {
     }
 
     public void close() {
+        databaseExecutor.shutdown();
         if (dataSource != null && !dataSource.isClosed()) {
             dataSource.close();
         }
@@ -105,8 +106,8 @@ public class DatabaseManager {
         });
     }
 
-    public void queryAsync(String sql, Consumer<ResultSet> consumer, Object... params) {
-        CompletableFuture.runAsync(() -> {
+    public CompletableFuture<Void> queryAsync(String sql, Consumer<ResultSet> consumer, Object... params) {
+        return CompletableFuture.runAsync(() -> {
             try (Connection conn = dataSource.getConnection();
                  PreparedStatement ps = conn.prepareStatement(sql)) {
 
@@ -121,7 +122,7 @@ public class DatabaseManager {
             } catch (Exception e) {
                 e.printStackTrace();
             }
-        });
+        }, databaseExecutor);
     }
 
     private void setParams(PreparedStatement ps, Object... params) throws Exception {

@@ -9,6 +9,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 
 public class PlayersManager {
     private final KaliDaily plugin;
@@ -24,6 +25,7 @@ public class PlayersManager {
     public void reload() {
         this.databaseManager = plugin.getDatabaseManager();
         this.messageManager = plugin.getMessageManager();
+        players.clear();
 
         for (Player p : Bukkit.getOnlinePlayers()) {
             this.loadPlayer(p.getUniqueId());
@@ -55,27 +57,34 @@ public class PlayersManager {
         );
     }
 
-    public void loadPlayer(UUID uuid) {
+    public CompletableFuture<PlayerData> loadPlayer(UUID uuid) {
+        CompletableFuture<PlayerData> future = new CompletableFuture<>();
+
         databaseManager.queryAsync(
                 "SELECT uuid, last_collection_at, streak, max_streak, current_day FROM players WHERE uuid = ?",
                 rs -> {
-                    players.computeIfAbsent(uuid, p -> {
-                        try {
-                            return new PlayerData(
-                                    uuid,
-                                    rs.getString("last_collection_at"),
-                                    rs.getInt("streak"),
-                                    rs.getInt("max_streak"),
-                                    rs.getInt("current_day")
-                            );
-                        } catch (Exception e) {
-                            e.printStackTrace();
-                            return null;
-                        }
-                    });
+                    try {
+                        PlayerData data = new PlayerData(
+                                uuid,
+                                rs.getString("last_collection_at"),
+                                rs.getInt("streak"),
+                                rs.getInt("max_streak"),
+                                rs.getInt("current_day")
+                        );
+                        players.put(uuid, data);
+                        future.complete(data);
+                    } catch (Exception e) {
+                        future.completeExceptionally(e);
+                    }
                 },
                 uuid
-        );
+        ).thenRun(() -> {
+            if (!future.isDone()) {
+                future.complete(null);
+            }
+        });
+
+        return future;
     }
 
     public void checkIfLostStreak(Player player) {
@@ -108,6 +117,16 @@ public class PlayersManager {
 
     public static PlayerData get(UUID uuid) {
         return players.getOrDefault(uuid, null);
+    }
+
+    public CompletableFuture<PlayerData> getOrLoad(UUID uuid) {
+        CompletableFuture<PlayerData> future = new CompletableFuture<>();
+
+        if (players.containsKey(uuid)) {
+            future.complete(players.get(uuid));
+            return future;
+        }
+        return loadPlayer(uuid);
     }
 
     public void put(UUID uuid, PlayerData data) {
