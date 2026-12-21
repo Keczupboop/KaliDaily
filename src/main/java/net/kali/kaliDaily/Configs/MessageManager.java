@@ -7,7 +7,9 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 
 import java.io.File;
+import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicReference;
 
 public class MessageManager {
     private final KaliDaily plugin;
@@ -28,7 +30,15 @@ public class MessageManager {
     }
 
     public String getRaw(String path) {
-        return config.getString("messages." + path, "<red>Missing message: " + path);
+        String fixedPath = "messages." + path;
+        if (config.isList(fixedPath)) {
+            List<String> msgs = config.getStringList(fixedPath);
+            if (msgs.isEmpty()) {
+                msgs.add("<red>Nie znaleziono wiadomości " + fixedPath);
+            }
+            return String.join("<newline>", msgs);
+        }
+        return config.getString(fixedPath);
     }
 
     public String get(String path, Map<String, String> placeholders) {

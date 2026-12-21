@@ -14,4 +14,12 @@ messages:
   day-skipped: "<aqua>KaliDaily <#A0A0A0>» <green>Pominięto dzień dla gracza <yellow>{player_name}"
   daily-reset: "<aqua>KaliDaily <#A0A0A0>» <green>Zresetowano daily gracza <yellow>{player_name}"
   player-not-found: "<aqua>KaliDaily <#A0A0A0>» <red>Nie znaleziono gracza <yellow>{player_name}"
+  adm-info:
+    - "<aqua>KaliDaily <#A0A0A0>» Informacje o graczu {player_name}: "
+    - "   <aqua>UUID: <gray>{uuid}"
+    - "   <aqua>Ostatnie odebranie nagrody: <gray>{last_collection_at}"
+    - "   <aqua>Streak: <gray>{streak}"
+    - "   <aqua>Max streak: <gray>{max_streak}"
+    - "   <aqua>Current day: <gray>{current_day}"
+  adm-info-no-data: "<aqua>KaliDaily <#A0A0A0>» <red>Gracz <yellow>{player_name} <red>nie posiada jeszcze daty."
 

@@ -5,6 +5,7 @@ import net.kali.kaliDaily.Configs.MessageManager;
 import net.kali.kaliDaily.KaliDaily;
 import net.kali.kaliDaily.Managers.GuiManager;
 import net.kali.kaliDaily.Managers.PlayersManager;
+import net.kali.kaliDaily.Utils.DateUtils;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
@@ -155,7 +156,7 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
                 return true;
             }
 
-            UUID uuid = player.getUniqueId();
+            UUID uuid = target.getUniqueId();
 
             //Skipping day
             PlayerData data = PlayersManager.get(uuid);
@@ -167,6 +168,37 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
             data.setLastCollectionAt(LocalDateTime.now().minusDays(1).toString());
             messageManager.send(sender, "day-skipped", Map.of(
                     "player_name", target.getName()
+            ));
+            return true;
+        }
+
+        if (arg2.equalsIgnoreCase("info")) {
+            Player target = Bukkit.getPlayer(arg3);
+            if (target == null) {
+                messageManager.send(sender, "player-not-found", Map.of(
+                        "player_name", arg3
+                ));
+                return true;
+            }
+
+            UUID uuid = target.getUniqueId();
+
+            //Info
+            PlayerData data = PlayersManager.get(uuid);
+            if (data == null) {
+                messageManager.send(sender, "adm-info-no-data", Map.of(
+                        "player_name", target.getName()
+                ));
+                return true;
+            }
+
+            messageManager.send(sender, "adm-info", Map.of(
+                    "player_name", target.getName(),
+                    "uuid", data.getUuid().toString(),
+                    "last_collection_at", DateUtils.formatLastCollectionAt(data.getLastCollectionAt()),
+                    "streak", String.valueOf(data.getStreak()),
+                    "max_streak", String.valueOf(data.getMaxStreak()),
+                    "current_day", String.valueOf(data.getCurrentDay())
             ));
             return true;
         }
@@ -250,6 +282,7 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
                     completions.add("reset");
                     completions.add("reload");
                     completions.add("skip");
+                    completions.add("info");
                 }
             }
         }
@@ -266,7 +299,9 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
         List<String> completions = new ArrayList<>();
         String arg2 = args[1];
 
-        if (arg2.equalsIgnoreCase("reset") || arg2.equalsIgnoreCase("skip")) {
+        if (arg2.equalsIgnoreCase("reset") ||
+                arg2.equalsIgnoreCase("skip") ||
+                arg2.equalsIgnoreCase("info")) {
             for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
                 completions.add(onlinePlayer.getName());
             }

@@ -4,6 +4,7 @@ import net.kali.kaliDaily.Configs.Data.Placeholders.TimeUntilNextReward;
 import net.kali.kaliDaily.KaliDaily;
 
 import java.time.*;
+import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 
 public class DateUtils {
@@ -23,6 +24,11 @@ public class DateUtils {
         LocalDateTime now = LocalDateTime.now(polishTimeZone);
         LocalDateTime midnight = now.toLocalDate().atTime(LocalTime.MIDNIGHT).plusDays(1L);
         return Duration.between(now, midnight);
+    }
+
+    public static String formatLastCollectionAt(String lastCollectionAt) {
+        LocalDateTime toFormat = LocalDateTime.parse(lastCollectionAt);
+        return toFormat.format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss"));
     }
 
     public static String formatDuration(Duration duration) {
