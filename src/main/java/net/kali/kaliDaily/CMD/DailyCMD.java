@@ -1,6 +1,7 @@
 package net.kali.kaliDaily.CMD;
 
 import net.kali.kaliDaily.Configs.Data.PlayerData;
+import net.kali.kaliDaily.Configs.MessageManager;
 import net.kali.kaliDaily.KaliDaily;
 import net.kali.kaliDaily.Managers.GuiManager;
 import net.kali.kaliDaily.Managers.PlayersManager;
@@ -17,15 +18,18 @@ import org.jetbrains.annotations.Nullable;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 public class DailyCMD implements CommandExecutor, TabCompleter {
     private final KaliDaily plugin;
     private final PlayersManager playersManager;
+    private MessageManager messageManager;
 
     public DailyCMD(KaliDaily plugin) {
         this.plugin = plugin;
         this.playersManager = plugin.getPlayersManager();
+        this.messageManager = plugin.getMessageManager();
     }
 
     @Override
@@ -35,18 +39,18 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
                 return true;
             }
 
-            sender.sendMessage(MiniMessage.miniMessage().deserialize("<white>ꐠ <#A0A0A0>» <red>Debilu to dla graczy."));
+            messageManager.send(sender, "player-only", null);
             return true;
         }
 
         if (!player.hasPermission("kalidaily.use")) {
-            player.sendMessage(MiniMessage.miniMessage().deserialize("<white>ꐠ <#A0A0A0>» <red>Nie posiadasz permisji do tej komendy."));
+            messageManager.send(sender, "no-permission", null);
             return true;
         }
 
         if (args.length < 1) {
             if (GuiManager.contains(player.getUniqueId())) {
-                player.sendMessage(MiniMessage.miniMessage().deserialize("<white>ꐠ <#A0A0A0>» <red>Poczekaj chwilę przed użyciem tej komendy."));
+                messageManager.send(sender, "cmd-cooldown", null);
                 return true;
             }
 
@@ -100,7 +104,7 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
 
     private boolean adm(CommandSender sender, String[] args) {
         if (!sender.hasPermission("kalidaily.adm")) {
-            sender.sendMessage(MiniMessage.miniMessage().deserialize("<white>ꐠ <#A0A0A0>» <red>Nie posiadasz permisji do tej komendy."));
+            messageManager.send(sender, "no-permission", null);
             return true;
         }
 
@@ -124,12 +128,16 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
         if (arg2.equalsIgnoreCase("reset")) {
             Player target = Bukkit.getPlayer(arg3);
             if (target == null) {
-                sender.sendMessage(MiniMessage.miniMessage().deserialize("<red>Gracz <yellow>" + arg3 + " <red>nie istnieje!"));
+                messageManager.send(sender, "player-not-found", Map.of(
+                        "player_name", arg3
+                ));
                 return true;
             }
 
             plugin.getPlayersManager().put(target.getUniqueId(), new PlayerData(target.getUniqueId(), null, 0, 0 , 1));
-            sender.sendMessage(MiniMessage.miniMessage().deserialize("<green>Zresetowano daily gracza <yellow>" + target.getName()));
+            messageManager.send(sender, "daily-reset", Map.of(
+                    "player_name", arg3
+            ));
             return true;
         }
 
@@ -141,7 +149,9 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
         if (arg2.equalsIgnoreCase("skip")) {
             Player target = Bukkit.getPlayer(arg3);
             if (target == null) {
-                sender.sendMessage(MiniMessage.miniMessage().deserialize("<red>Gracz <yellow>" + arg3 + " <red>nie istnieje!"));
+                messageManager.send(sender, "player-not-found", Map.of(
+                        "player_name", arg3
+                ));
                 return true;
             }
 
@@ -155,7 +165,9 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
             }
 
             data.setLastCollectionAt(LocalDateTime.now().minusDays(1).toString());
-            sender.sendMessage(MiniMessage.miniMessage().deserialize("<green>Pominięto dzień dla gracza <yellow>" + target.getName()));
+            messageManager.send(sender, "day-skipped", Map.of(
+                    "player_name", target.getName()
+            ));
             return true;
         }
 
@@ -166,7 +178,7 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
     //daily dev set lastCollectionAt 2
     private boolean dev(Player player, String[] args) {
         if (!player.hasPermission("kalidaily.adm")) {
-            player.sendMessage(MiniMessage.miniMessage().deserialize("<white>ꐠ <#A0A0A0>» <red>Nie posiadasz permisji do tej komendy."));
+            messageManager.send(player, "no-permission", null);
             return true;
         }
 
@@ -198,7 +210,7 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
 
     private boolean reload(CommandSender sender) {
         plugin.reload();
-        sender.sendMessage(MiniMessage.miniMessage().deserialize("<green>Przeładowano plugin."));
+        messageManager.send(sender, "plugin-reloaded", null);
         return true;
     }
 
@@ -216,7 +228,7 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
     }
 
     private void wrongUsage(CommandSender sender) {
-        sender.sendMessage(MiniMessage.miniMessage().deserialize("<red>Źle użyta komenda. Zobacz listę komend: /daily help"));
+        messageManager.send(sender, "wrong-usage", null);
     }
 
 

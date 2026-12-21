@@ -3,6 +3,7 @@ package net.kali.kaliDaily.Managers;
 import net.kali.kaliDaily.Configs.ConfigManager;
 import net.kali.kaliDaily.Configs.Data.PlayerData;
 import net.kali.kaliDaily.Configs.Data.Reward.Reward;
+import net.kali.kaliDaily.Configs.MessageManager;
 import net.kali.kaliDaily.Expansions.KaliMedalsExpansion;
 import net.kali.kaliDaily.KaliDaily;
 import org.bukkit.Bukkit;
@@ -17,11 +18,13 @@ public class RewardsManager {
     private final KaliDaily plugin;
 
     private PlayersManager playersManager;
+    private MessageManager messageManager;
     //Day (ID) -> Reward
     private Map<Integer, Reward> rewards = new LinkedHashMap<>();
 
     public RewardsManager(KaliDaily plugin) {
         this.plugin = plugin;
+        this.messageManager = plugin.getMessageManager();
     }
 
     public void reload() {
@@ -66,7 +69,7 @@ public class RewardsManager {
         data.setLastCollectionAt(LocalDateTime.now(ZoneId.of("Europe/Warsaw")).toString());
 
         if (data.getCurrentDay() > rewards.size()) {
-            player.sendMessage("Odebrałeś ostatnią nagrodę!");
+            messageManager.send(player, "claimed-last-reward", null);
             data.reset();
         }
 

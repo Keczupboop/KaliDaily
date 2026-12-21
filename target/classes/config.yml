@@ -1,7 +1,20 @@
+placeholders:
+  #%time_until_next_reward%
+  timeUntilNextReward:
+    hours: "<#FFD27F>[hour]h "
+    minutes: "<#FFD27F>[minute]m "
+    seconds: "<#FFD27F>[second]s"
+
+  #Takie coś można dodać ale nwm czy potrzebne
+  #%has_highest_streak%
+  # hasHighestStreak:
+  #   true: "Najwyższy na serwerze"
+  #   false: ""
+
 KaliMedals:
   enabled: true
-  medal_ID: streak
-  visual: true
+  medal_ID: streak_master
+  visual: true #Visual może odtworzyć się kilka ticków później zazwyczaj jest to w tym samym ticku ale są sytuacje w których odtworzy się trch później.
 
 GUI:
   # '#' - filler item
@@ -18,22 +31,26 @@ GUI:
     - ' # x x x x x x x # '
     - ' # # # # P # < > # '
 
-  title: "<gray>67"
+  title: '<white>ꐠ <#A0A0A0>» <white>Codzienna nagroda'
 
   info-sign:
     material: BAMBOO_HANGING_SIGN
     display-name: "<#A0A0A0>ℹ <#FFD27F>Informacje"
     lore:
-      - '   <#ffffff>Odbieraj codzienne nagrody'
+      - '   <#ffffff>Odbieraj codzienne nagrody,'
+      - '   <#ffffff>buduj swoją serię dni pod rząd'
       - '   <#ffffff>i ciesz się darmowymi przedmiotami!'
-      - '   <#ffffff>Po odebraniu wszystkich 31 dni'
-      - '   <#ffffff>otrzymujesz medal!'
       - ''
 
   player-profile:
     #You can make this 'PLAYER_HEAD' to display player's head
-    material: BAMBOO_HANGING_SIGN
-    display-name: "<blue>[player]"
+    material: PLAYER_HEAD
+    display-name: "<#A0A0A0>🌐 <#4493e7>[player]"
     lore:
-      - "<gray>Streak: <gold>[streak]"
+      - ''
+      - ' <gray>📃 <#FFD27F>Statystyki:'
+      - '   <white>Aktualna seria: <#FFD27F>%kalidaily_streak%'
+      - '   <white>Maksymalna seria: <#FFD27F>%kalidaily_maxstreak%'
+      - ''
+
 

@@ -1,0 +1,17 @@
+prefix: "<white>ꐠ <#A0A0A0>» "
+
+#Użyj "" (pusty String) żeby wyłączyć daną wiadomość
+messages:
+  no-permission: "{prefix}<red>Nie posiadasz permisji do tej komendy."
+  player-only: "{prefix}<red>Komenda tylko dla graczy."
+  wrong-usage: "{prefix}<red>Źle użyta komenda. Zobacz listę komend: /daily help"
+
+  cmd-cooldown: "{prefix}<red>Poczekaj chwilę przed użyciem tej komendy."
+  lost-streak: "{prefix}<red>Straciłeś/aś swój {streak} dniowy streak!"
+  claimed-last-reward: "{prefix}<green>Odebrałeś ostatnią nagrodę! Twoje daily zresetuje się do 1 dnia, jednak nie stracisz streaku."
+
+  plugin-reloaded: "<aqua>KaliDaily <#A0A0A0>» <green>Przeładowano plugin"
+  day-skipped: "<aqua>KaliDaily <#A0A0A0>» <green>Pominięto dzień dla gracza <yellow>{player_name}"
+  daily-reset: "<aqua>KaliDaily <#A0A0A0>» <green>Zresetowano daily gracza <yellow>{player_name}"
+  player-not-found: "<aqua>KaliDaily <#A0A0A0>» <red>Nie znaleziono gracza <yellow>{player_name}"
+

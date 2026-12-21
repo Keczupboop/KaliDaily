@@ -1,6 +1,7 @@
 package net.kali.kaliDaily.Managers;
 
 import net.kali.kaliDaily.Configs.Data.PlayerData;
+import net.kali.kaliDaily.Configs.MessageManager;
 import net.kali.kaliDaily.Database.DatabaseManager;
 import net.kali.kaliDaily.KaliDaily;
 import net.kali.kaliDaily.Utils.DateUtils;
@@ -14,6 +15,7 @@ public class PlayersManager {
     private static final Map<UUID, PlayerData> players = new HashMap<>();
 
     private DatabaseManager databaseManager;
+    private MessageManager messageManager;
 
     public PlayersManager(KaliDaily plugin) {
         this.plugin = plugin;
@@ -21,6 +23,7 @@ public class PlayersManager {
 
     public void reload() {
         this.databaseManager = plugin.getDatabaseManager();
+        this.messageManager = plugin.getMessageManager();
 
         for (Player p : Bukkit.getOnlinePlayers()) {
             this.loadPlayer(p.getUniqueId());
@@ -89,7 +92,9 @@ public class PlayersManager {
             return;
 
         if (DateUtils.howManyDays(data.getLastCollectionAt()) >= 2) {
-            player.sendMessage("Straciłeś streak!");
+            messageManager.send(player, "lost-streak", Map.of(
+                    "streak", String.valueOf(data.getStreak())
+            ));
             data.lostStreak();
         }
     }

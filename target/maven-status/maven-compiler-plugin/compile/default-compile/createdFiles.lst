@@ -12,6 +12,7 @@ net\kali\kaliDaily\GUIs\RewardsGUI.class
 net\kali\kaliDaily\Managers\GuiManager.class
 net\kali\kaliDaily\Configs\Data\GuiInfo.class
 net\kali\kaliDaily\Configs\Data\RewardState.class
+net\kali\kaliDaily\Configs\MessageManager.class
 net\kali\kaliDaily\Expansions\PlaceholdersAPIExpansion.class
 net\kali\kaliDaily\Configs\Data\Reward\Reward.class
 net\kali\kaliDaily\Utils\DateUtils.class

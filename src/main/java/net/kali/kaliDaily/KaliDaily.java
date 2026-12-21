@@ -3,6 +3,7 @@ package net.kali.kaliDaily;
 import net.kali.kaliDaily.CMD.DailyCMD;
 import net.kali.kaliDaily.Configs.ConfigManager;
 import net.kali.kaliDaily.Configs.Data.Placeholders.Placeholders;
+import net.kali.kaliDaily.Configs.MessageManager;
 import net.kali.kaliDaily.Database.DatabaseManager;
 import net.kali.kaliDaily.Expansions.KaliMedalsExpansion;
 import net.kali.kaliDaily.Expansions.PlaceholdersAPIExpansion;
@@ -28,6 +29,7 @@ public final class KaliDaily extends JavaPlugin {
     private GuiManager guiManager;
     private RewardsManager rewardsManager;
     private PlayersManager playersManager;
+    private MessageManager messageManager;
 
     //Expansions
     private KaliMedalsExpansion kaliMedalsExpansion = null;
@@ -37,6 +39,7 @@ public final class KaliDaily extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        messageManager = new MessageManager(this);
         configManager = new ConfigManager(this);
         databaseManager = new DatabaseManager(this);
         rewardsManager = new RewardsManager(this);
@@ -84,6 +87,7 @@ public final class KaliDaily extends JavaPlugin {
     }
 
     public void reload() {
+        messageManager.reload();
         configManager.reload();
         databaseManager.reload();
         rewardsManager.reload();
@@ -108,6 +112,9 @@ public final class KaliDaily extends JavaPlugin {
         placeholders = configManager.getPlaceholders();
     }
 
+    public MessageManager getMessageManager() {
+        return messageManager;
+    }
     public ConfigManager getConfigManager() {
         return configManager;
     }
