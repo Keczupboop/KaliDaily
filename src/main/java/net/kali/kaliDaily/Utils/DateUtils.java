@@ -1,6 +1,5 @@
 package net.kali.kaliDaily.Utils;
 
-import net.kali.kaliDaily.Configs.Data.Placeholders.Placeholders;
 import net.kali.kaliDaily.Configs.Data.Placeholders.TimeUntilNextReward;
 import net.kali.kaliDaily.KaliDaily;
 

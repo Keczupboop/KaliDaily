@@ -77,7 +77,6 @@ public final class KaliDaily extends JavaPlugin {
             if (getServer().getPluginManager().isPluginEnabled("KaliMedals")) {
                 kaliMedalsExpansion = new KaliMedalsExpansion(this);
                 kaliMedalsExpansion.hook();
-                getLogger().info("Podłączono się do API KaliMedals.");
             } else {
                 getLogger().info("Nie znaleziono KaliMedals na serwerze. Plugin nie będzie korzystał z jego API.");
             }
@@ -100,6 +99,10 @@ public final class KaliDaily extends JavaPlugin {
             }
         }
         inventories = new HashMap<>();
+
+        if (kaliMedalsExpansion != null) {
+            kaliMedalsExpansion.reload();
+        }
 
         //Vars
         placeholders = configManager.getPlaceholders();

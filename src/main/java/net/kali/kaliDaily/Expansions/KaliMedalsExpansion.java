@@ -6,17 +6,28 @@ import net.kali.kaliDaily.Managers.PlayersManager;
 import net.kali.kaliMedals.Medals.Medal;
 import net.kali.kaliMedals.api.KaliMedalsAPI;
 import org.bukkit.Bukkit;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.plugin.RegisteredServiceProvider;
 
 import java.util.List;
 import java.util.UUID;
 
 public class KaliMedalsExpansion {
-    private final KaliDaily plugin;
+    //Config
+    public static String medalID;
+    public static boolean visual;
+
+    private static KaliDaily plugin;
     private static KaliMedalsAPI kaliMedalsAPI;
 
     public KaliMedalsExpansion(KaliDaily plugin) {
         this.plugin = plugin;
+        reload();
+    }
+
+    public void reload() {
+        medalID = ConfigManager.getConfig().getString("KaliMedals.medal_ID");
+        visual = ConfigManager.getConfig().getBoolean("KaliMedals.visual");
     }
 
     public void hook() {
@@ -32,27 +43,36 @@ public class KaliMedalsExpansion {
         }
 
         kaliMedalsAPI = registration.getProvider();
+        plugin.getLogger().info("Podłączono się do API KaliMedals.");
     }
 
     public static void reassignMedal() {
-        Medal medal = kaliMedalsAPI.getMedal(ConfigManager.getConfig().getString("KaliMedals.medal_ID"));
+        Medal medal = kaliMedalsAPI.getMedal(medalID);
 
-        //Removing medal if someone alr has it
-        List<UUID> playersWithMedal = kaliMedalsAPI.getPlayersWithMedal(medal.id);
-        UUID playerWithMedal = playersWithMedal.isEmpty() ? null : playersWithMedal.getFirst();
-        if (playerWithMedal != null) {
-            kaliMedalsAPI.removeMedal(
-                    Bukkit.getOfflinePlayer(
-                            playerWithMedal
-                    ),
-                    medal
-            );
-        }
+        kaliMedalsAPI.getPlayersWithMedal(medal.id).thenAccept(playersWithMedal -> {
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                UUID uuidWithMedal = playersWithMedal.isEmpty() ? null : playersWithMedal.getFirst();
+                OfflinePlayer topPlayer = Bukkit.getOfflinePlayer(PlayersManager.getHighestStreak().getUuid());
 
-        kaliMedalsAPI.addMedal(
-                Bukkit.getOfflinePlayer(PlayersManager.getHighestStreak().getUuid()),
-                medal
-            );
+                if (uuidWithMedal != null) {
+                    if (uuidWithMedal.equals(topPlayer.getUniqueId()))
+                        return;
+
+                    //Removing medal if someone alr has it
+                    OfflinePlayer playerWithMedal = Bukkit.getOfflinePlayer(uuidWithMedal);
+                    kaliMedalsAPI.removeMedal(
+                            playerWithMedal,
+                            medal
+                    );
+                }
+
+                kaliMedalsAPI.addMedal(
+                        topPlayer,
+                        medal,
+                        visual
+                );
+            });
+        });
     }
 
     public KaliMedalsAPI getAPI() {

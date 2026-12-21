@@ -1,6 +1,7 @@
 KaliMedals:
   enabled: true
   medal_ID: streak
+  visual: true
 
 GUI:
   # '#' - filler item

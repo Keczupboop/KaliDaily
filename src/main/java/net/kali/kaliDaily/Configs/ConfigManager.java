@@ -113,6 +113,9 @@ public class ConfigManager {
                         cmds.put(permission, toPut);
                     }
                 }
+                else {
+                    cmds.put(perm.replace("_", ".").trim(), toPut);
+                }
             });
 
             Map<String, List<String>> lores = new HashMap<>();
@@ -134,6 +137,9 @@ public class ConfigManager {
 
                         lores.put(permission, toPut);
                     }
+                }
+                else {
+                    lores.put(perm.replace("_", ".").trim(), toPut);
                 }
             });
 
