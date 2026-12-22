@@ -19,12 +19,14 @@ public class RewardsManager {
 
     private PlayersManager playersManager;
     private MessageManager messageManager;
+    private BossbarManager bossbarManager;
     //Day (ID) -> Reward
     private Map<Integer, Reward> rewards = new LinkedHashMap<>();
 
     public RewardsManager(KaliDaily plugin) {
         this.plugin = plugin;
         this.messageManager = plugin.getMessageManager();
+        this.bossbarManager = plugin.getBossbarManager();
     }
 
     public void reload() {
@@ -68,12 +70,17 @@ public class RewardsManager {
         data.collectReward(day);
         data.setLastCollectionAt(LocalDateTime.now(ZoneId.of("Europe/Warsaw")).toString());
 
+        messageManager.send(player, "claimed-reward", Map.of(
+                "day", String.valueOf(day)
+        ));
+
         if (data.getCurrentDay() > rewards.size()) {
             messageManager.send(player, "claimed-last-reward", null);
             data.reset();
         }
 
         playersManager.savePlayer(uuid);
+        bossbarManager.updateBossbar(player);
         if (ConfigManager.getConfig().getBoolean("KaliMedals.enabled")) {
             KaliMedalsExpansion.reassignMedal();
         }

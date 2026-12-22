@@ -87,25 +87,28 @@ public class PlayersManager {
         return future;
     }
 
-    public void checkIfLostStreak(Player player) {
+    public boolean checkIfLostStreak(Player player) {
         UUID uuid = player.getUniqueId();
 
         PlayerData data = get(uuid);
         if (data == null) {
             data = new PlayerData(uuid, null, 0, 0, 1);
             put(uuid, data);
-            return;
+            return false;
         }
 
         if (data.getLastCollectionAt() == null)
-            return;
+            return false;
 
         if (DateUtils.howManyDays(data.getLastCollectionAt()) >= 2) {
             messageManager.send(player, "lost-streak", Map.of(
                     "streak", String.valueOf(data.getStreak())
             ));
             data.lostStreak();
+            savePlayer(uuid);
+            return true;
         }
+        return false;
     }
 
     public static PlayerData getHighestStreak() {
@@ -131,5 +134,9 @@ public class PlayersManager {
 
     public void put(UUID uuid, PlayerData data) {
         players.put(uuid, data);
+    }
+
+    public PlayerData remove(UUID uuid) {
+        return players.remove(uuid);
     }
 }

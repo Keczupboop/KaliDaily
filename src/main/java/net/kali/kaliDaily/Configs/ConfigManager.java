@@ -7,6 +7,7 @@ import net.kali.kaliDaily.Configs.Data.Reward.Reward;
 import net.kali.kaliDaily.Configs.Data.Reward.RewardDisplayInfo;
 import net.kali.kaliDaily.Configs.Data.Reward.RewardItem;
 import net.kali.kaliDaily.KaliDaily;
+import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -181,6 +182,17 @@ public class ConfigManager {
         );
 
         return placeholders;
+    }
+
+    public BossBar getRewardReminder() {
+        ConfigurationSection reminderSection = config.getConfigurationSection("reward-reminder");
+
+        return BossBar.bossBar(
+            MiniMessage.miniMessage().deserialize(reminderSection.getString("title")),
+            (float) reminderSection.getDouble("progress"),
+            BossBar.Color.valueOf(reminderSection.getString("color")),
+            BossBar.Overlay.valueOf(reminderSection.getString("overlay"))
+        );
     }
 
     public InfoSign getInfoSign(String path) {

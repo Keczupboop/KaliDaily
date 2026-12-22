@@ -1,5 +1,5 @@
 name: KaliDaily
-version: '1.0.2'
+version: '1.1.0'
 
 main: net.kali.kaliDaily.KaliDaily
 api-version: '26.3'

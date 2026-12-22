@@ -2,11 +2,13 @@ net\kali\kaliDaily\Managers\RewardsManager.class
 net\kali\kaliDaily\Database\DatabaseManager.class
 net\kali\kaliDaily\KaliDaily.class
 net\kali\kaliDaily\Configs\ConfigManager.class
+net\kali\kaliDaily\Managers\BossbarManager.class
 net\kali\kaliDaily\Expansions\KaliMedalsExpansion.class
 net\kali\kaliDaily\Managers\PlayersManager.class
 net\kali\kaliDaily\GUIs\GuiHolder.class
 net\kali\kaliDaily\Listeners.class
 net\kali\kaliDaily\Configs\Data\PlayerData.class
+net\kali\kaliDaily\Managers\TaskManager.class
 net\kali\kaliDaily\Configs\Data\Placeholders\TimeUntilNextReward.class
 net\kali\kaliDaily\GUIs\RewardsGUI.class
 net\kali\kaliDaily\Managers\GuiManager.class

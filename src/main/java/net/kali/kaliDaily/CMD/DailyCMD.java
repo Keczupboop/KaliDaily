@@ -3,6 +3,7 @@ package net.kali.kaliDaily.CMD;
 import net.kali.kaliDaily.Configs.Data.PlayerData;
 import net.kali.kaliDaily.Configs.MessageManager;
 import net.kali.kaliDaily.KaliDaily;
+import net.kali.kaliDaily.Managers.BossbarManager;
 import net.kali.kaliDaily.Managers.GuiManager;
 import net.kali.kaliDaily.Managers.PlayersManager;
 import net.kali.kaliDaily.Utils.DateUtils;
@@ -27,11 +28,13 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
     private final KaliDaily plugin;
     private final PlayersManager playersManager;
     private MessageManager messageManager;
+    private BossbarManager bossbarManager;
 
     public DailyCMD(KaliDaily plugin) {
         this.plugin = plugin;
         this.playersManager = plugin.getPlayersManager();
         this.messageManager = plugin.getMessageManager();
+        this.bossbarManager = plugin.getBossbarManager();
     }
 
     @Override
@@ -61,14 +64,15 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        if (args.length < 2) {
-            wrongUsage(sender);
+        String arg1 = args[0];
+
+        if (arg1.equalsIgnoreCase("help")) {
+            help(sender);
             return true;
         }
 
-        String arg1 = args[0];
-        if (arg1.equalsIgnoreCase("help")) {
-            help(sender);
+        if (args.length < 2) {
+            wrongUsage(sender);
             return true;
         }
 
@@ -101,6 +105,8 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
                     "\u2003/daily admin reset {gracz} <gray>- Resetuje streak oraz dzień graczowi {gracz}"));
             sender.sendMessage(MiniMessage.miniMessage().deserialize(
                     "\u2003/daily admin skip {gracz} <gray>- Pomija jeden dzień graczowi {gracz}"));
+            sender.sendMessage(MiniMessage.miniMessage().deserialize(
+                    "\u2003/daily admin info {gracz} <gray>- Podaje informacje o graczu {gracz}"));
         }
     }
 
@@ -170,6 +176,7 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
             messageManager.send(sender, "day-skipped", Map.of(
                     "player_name", target.getName()
             ));
+            bossbarManager.updateBossbar(target);
             return true;
         }
 
@@ -194,31 +201,28 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
                       return;
                   }
 
-                   messageManager.send(sender, "adm-info", Map.of(
+                  String date = data.getLastCollectionAt();
+                  if (date == null) {
+                      date = "null (nigdy)";
+                  }
+                  else {
+                      date = DateUtils.formatLastCollectionAt(date);
+                  }
+
+                  messageManager.send(sender, "adm-info", Map.of(
                            "player_name", target.getName(),
                            "uuid", data.getUuid().toString(),
-                           "last_collection_at", DateUtils.formatLastCollectionAt(data.getLastCollectionAt()),
+                           "last_collection_at", date,
                            "streak", String.valueOf(data.getStreak()),
                            "max_streak", String.valueOf(data.getMaxStreak()),
                            "current_day", String.valueOf(data.getCurrentDay())
-                   ));
+                  ));
+
+                  //Freeing memory
+                   if (!target.isOnline())
+                    playersManager.remove(uuid);
                });
             });
-
-//            PlayerData data = playersManager.getOrLoad(uuid);
-//            if (data == null) {
-//
-//                return true;
-//            }
-//
-//            messageManager.send(sender, "adm-info", Map.of(
-//                    "player_name", target.getName(),
-//                    "uuid", data.getUuid().toString(),
-//                    "last_collection_at", DateUtils.formatLastCollectionAt(data.getLastCollectionAt()),
-//                    "streak", String.valueOf(data.getStreak()),
-//                    "max_streak", String.valueOf(data.getMaxStreak()),
-//                    "current_day", String.valueOf(data.getCurrentDay())
-//            ));
             return true;
         }
 

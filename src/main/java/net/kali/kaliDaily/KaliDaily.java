@@ -8,9 +8,7 @@ import net.kali.kaliDaily.Database.DatabaseManager;
 import net.kali.kaliDaily.Expansions.KaliMedalsExpansion;
 import net.kali.kaliDaily.Expansions.PlaceholdersAPIExpansion;
 import net.kali.kaliDaily.GUIs.GuiHolder;
-import net.kali.kaliDaily.Managers.GuiManager;
-import net.kali.kaliDaily.Managers.PlayersManager;
-import net.kali.kaliDaily.Managers.RewardsManager;
+import net.kali.kaliDaily.Managers.*;
 import org.bukkit.Bukkit;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.entity.Player;
@@ -30,6 +28,8 @@ public final class KaliDaily extends JavaPlugin {
     private RewardsManager rewardsManager;
     private PlayersManager playersManager;
     private MessageManager messageManager;
+    private BossbarManager bossbarManager;
+    private TaskManager taskManager;
 
     //Expansions
     private KaliMedalsExpansion kaliMedalsExpansion = null;
@@ -42,15 +42,19 @@ public final class KaliDaily extends JavaPlugin {
         messageManager = new MessageManager(this);
         configManager = new ConfigManager(this);
         databaseManager = new DatabaseManager(this);
-        rewardsManager = new RewardsManager(this);
         playersManager = new PlayersManager(this);
+        bossbarManager = new BossbarManager(this);
+        rewardsManager = new RewardsManager(this);
         guiManager = new GuiManager(this);
+        taskManager = new TaskManager(this);
 
         reload();
 
         Bukkit.getPluginManager().registerEvents(new Listeners(this), this);
         registerCommands();
         registerExpansions();
+
+        taskManager.scheduleDailyTask();
     }
 
     @Override
@@ -90,8 +94,9 @@ public final class KaliDaily extends JavaPlugin {
         messageManager.reload();
         configManager.reload();
         databaseManager.reload();
-        rewardsManager.reload();
         playersManager.reload();
+        bossbarManager.reload();
+        rewardsManager.reload();
         guiManager.reload();
 
         //Closing inventories
@@ -132,6 +137,9 @@ public final class KaliDaily extends JavaPlugin {
     }
     public DatabaseManager getDatabaseManager() {
         return databaseManager;
+    }
+    public BossbarManager getBossbarManager() {
+        return bossbarManager;
     }
     public KaliMedalsExpansion getKaliMedalsExpansion() {
         return kaliMedalsExpansion;

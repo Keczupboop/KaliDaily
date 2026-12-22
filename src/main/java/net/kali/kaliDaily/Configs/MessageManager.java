@@ -31,6 +31,10 @@ public class MessageManager {
 
     public String getRaw(String path) {
         String fixedPath = "messages." + path;
+        if (!config.contains(fixedPath)) {
+            return "<red>Nie znaleziono wiadomości " + fixedPath;
+        }
+
         if (config.isList(fixedPath)) {
             List<String> msgs = config.getStringList(fixedPath);
             if (msgs.isEmpty()) {

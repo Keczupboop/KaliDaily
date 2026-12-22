@@ -16,6 +16,12 @@ KaliMedals:
   medal_ID: streak_master
   visual: true #Visual może odtworzyć się kilka ticków później zazwyczaj jest to w tym samym ticku ale są sytuacje w których odtworzy się trch później.
 
+reward-reminder: #Bossbar
+  title: "<red>Pamiętaj o odebraniu nagrody!"
+  progress: 1.0 #0.0 -> 1.0
+  color: GREEN
+  overlay: PROGRESS
+
 GUI:
   # '#' - filler item
   # '>' - next page item
