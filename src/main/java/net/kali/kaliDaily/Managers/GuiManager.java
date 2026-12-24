@@ -100,14 +100,14 @@ public class GuiManager {
     }
 
     public GuiHolder makeInvHolder(Map<Integer, ItemStack> items, Map<Integer, Consumer<Player>> LPMactions, Map<Integer, Consumer<Player>> PPMactions, int size, Component title) {
-        Inventory inv = Bukkit.createInventory(new GuiHolder(), size, title);
+        GuiHolder holder = new GuiHolder();
+        holder.setActions(LPMactions, PPMactions);
+
+        Inventory inv = Bukkit.createInventory(holder, size, title);
 
         for (Map.Entry<Integer, ItemStack> entry : items.entrySet()) {
             inv.setItem(entry.getKey(), entry.getValue());
         }
-
-        GuiHolder holder = new GuiHolder();
-        holder.setActions(LPMactions, PPMactions);
         holder.setInventory(inv);
 
         return holder;

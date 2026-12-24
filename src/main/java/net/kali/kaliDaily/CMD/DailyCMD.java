@@ -146,6 +146,7 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
             messageManager.send(sender, "daily-reset", Map.of(
                     "player_name", arg3
             ));
+            bossbarManager.updateBossbar(target);
             return true;
         }
 
@@ -172,7 +173,7 @@ public class DailyCMD implements CommandExecutor, TabCompleter {
                 return true;
             }
 
-            data.setLastCollectionAt(LocalDateTime.now().minusDays(1).toString());
+            data.setLastCollectionAt(LocalDateTime.now(DateUtils.polishTimeZone).minusDays(1).toString());
             messageManager.send(sender, "day-skipped", Map.of(
                     "player_name", target.getName()
             ));

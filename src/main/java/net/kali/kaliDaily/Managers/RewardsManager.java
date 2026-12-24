@@ -35,7 +35,7 @@ public class RewardsManager {
         List<Reward> rewardList = plugin.getConfigManager().getRewards();
 
         //Reseting rewards
-        rewards = new HashMap<>();
+        rewards = new LinkedHashMap<>();
         //Sorting rewards
         rewardList.stream()
                 .sorted(Comparator.comparingInt(e -> e.day))
